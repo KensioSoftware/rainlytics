@@ -10,6 +10,12 @@ export default defineConfig({
   test: {
     environment: "node",
     /*
+     * The AWS SDK's region chain ends in an instance metadata lookup. Some
+     * GitHub runners are EC2 instances and answer it with their own region.
+     * Tests of a client with no region need the lookup off.
+     */
+    env: { AWS_EC2_METADATA_DISABLED: "true" },
+    /*
      * Longer than the 5 second default, because a construct case deploys a
      * synthesised cloud assembly into a simulated account rather than calling
      * a function. That takes a few hundred milliseconds here and rather more
