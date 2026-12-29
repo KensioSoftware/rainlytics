@@ -28,7 +28,7 @@ export async function openReportStore(bucket: string): Promise<ReportStore> {
 
   return {
     read: async (keys) => readMany(client, s3, bucket, keys),
-    write: async (key, document) => {
+    write: async (key, document): Promise<void> => {
       await client.send(
         new s3.PutObjectCommand({
           Bucket: bucket,
@@ -40,7 +40,7 @@ export async function openReportStore(bucket: string): Promise<ReportStore> {
     },
     writeNotification: async (key, manifest) =>
       writeReportNotificationManifest(client, s3, bucket, key, manifest),
-    close: () => {
+    close: (): void => {
       client.destroy();
     },
   };

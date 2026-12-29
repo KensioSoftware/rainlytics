@@ -106,7 +106,7 @@ export async function openBackfillInvoker(
   });
 
   return {
-    invoke: async (payload) => {
+    invoke: async (payload): Promise<BackfillProgress> => {
       const sent = JSON.stringify(payload);
       const answered = await client.send(
         new lambda.InvokeCommand({
@@ -127,7 +127,7 @@ export async function openBackfillInvoker(
 
       return progressFrom(body);
     },
-    close: () => {
+    close: (): void => {
       client.destroy();
     },
   };
