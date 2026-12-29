@@ -31,7 +31,7 @@ export async function openSummaryStore(bucket: string): Promise<SummaryStore> {
   const client = new s3.S3Client({});
 
   return {
-    write: async (key, document) => {
+    write: async (key, document): Promise<void> => {
       await client.send(
         new s3.PutObjectCommand({
           Bucket: bucket,
@@ -41,7 +41,7 @@ export async function openSummaryStore(bucket: string): Promise<SummaryStore> {
         }),
       );
     },
-    close: () => {
+    close: (): void => {
       client.destroy();
     },
   };

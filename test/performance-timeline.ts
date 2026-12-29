@@ -104,14 +104,14 @@ export function performanceTimeline(
   );
 
   return {
-    emit: (type, entries) => {
+    emit: (type, entries): void => {
       recorded.set(type, [...(recorded.get(type) ?? []), ...entries]);
 
       for (const listener of observers.get(type) ?? []) {
         listener([...entries]);
       }
     },
-    hide: () => {
+    hide: (): void => {
       Object.defineProperty(document, "visibilityState", {
         configurable: true,
         get: () => "hidden",

@@ -96,7 +96,7 @@ export async function collectionEndpoint(): Promise<CollectionEndpoint> {
 
   return {
     requests,
-    received: async (count) => {
+    received: async (count): Promise<readonly string[]> => {
       if (requests.length < count) {
         await new Promise<void>((enough) => {
           waiting.push({ wanted: count, enough });
@@ -105,7 +105,7 @@ export async function collectionEndpoint(): Promise<CollectionEndpoint> {
 
       return requests;
     },
-    close: async () => {
+    close: async (): Promise<void> => {
       // Drain first. Closing the server under a request the page still has
       // in flight is the same flake `requestsSettled` exists for.
       await requestsSettled();

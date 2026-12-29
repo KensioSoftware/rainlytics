@@ -20,8 +20,8 @@ describe("selecting a calendar report from the command line", () => {
     args,
     options: { summaries: faker.string.uuid(), ...options },
     io: {
-      out: (text) => void text,
-      error: (text) => void text,
+      out: () => undefined,
+      error: () => undefined,
       outIsTerminal: false,
     },
   });

@@ -138,7 +138,7 @@ export function startBeacon(options: BeaconOptions = {}): Beacon {
 
   return {
     report,
-    stop: () => {
+    stop: (): void => {
       stopped = true;
       stopWatching?.();
     },

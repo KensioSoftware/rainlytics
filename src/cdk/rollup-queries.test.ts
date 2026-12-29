@@ -358,12 +358,10 @@ describe("the rollups saved in Athena", () => {
     // Given a rollup name with a letter missing.
     // Then synthesis fails and names it. A key matching nothing narrows
     // nothing, which is the silence this prop was added to end.
-    {
-      const error = await assertThrowsErrorAsync(() =>
-        deployRollups({ requests: { searche: { paths: ["/find/"] } } }),
-      );
-      assertStringMatches(error.message, /"searche"/u);
-    }
+    const error = await assertThrowsErrorAsync(() =>
+      deployRollups({ requests: { searche: { paths: ["/find/"] } } }),
+    );
+    assertStringMatches(error.message, /"searche"/u);
   });
 
   /** A question Rainlytics does not ship, built from the exported parts. */
