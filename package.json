@@ -107,7 +107,7 @@
     "oxfmt": "^0.83.0",
     "oxlint": "^1.77.0",
     "oxlint-tsgolint": "^7.0.2001",
-    "semantic-release": "25.0.9",
+    "semantic-release": "26.0.1",
     "string-width": "^8.2.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^4.1.10"
